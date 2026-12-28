@@ -1,23 +1,68 @@
-# Vidhi Ajbani portfolio
+# Vidhi Ajbani · AI Engineer
 
-Run `npm ci` on a fresh checkout, then `npm run dev`. Open http://127.0.0.1:8765/ to see changes as you save.
+I'm an AI engineer based in New York City. I build tools that help people make decisions from data, from spotting transit delays to finding conflicting insurance information.
 
-- Edit projects, experience and skills in `src/portfolio.js`.
-- Edit the React sections in `src/App.jsx` and styles in `src/style.css`.
-- Keep the résumé, favicon and mesh artwork in `public/`.
-- Use `npm test` to build and check the production site in installed Google Chrome. Tests check contact form routing without sending email.
-- Use `npm run build` to generate `dist/`. Publish the contents of that directory to a static host.
+[Résumé](public/Vidhi_Ajbani_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/vidhi-ajbani-5858b1200/) · [Email](mailto:vidhiajbani22@gmail.com)
 
-## Contact delivery
+![Portfolio homepage with Vidhi Ajbani's name beside a circular mesh in teal, blue, and violet](docs/portfolio.jpg)
 
-The default is FormSubmit. To switch to Formspree, create a form at https://formspree.io/ with vidhiajbani22@gmail.com as the verified notification address. Copy only the ID after /f/ from the form endpoint.
+## Explore the portfolio
 
-In the project root, create .env.local with this line, replacing YOUR_FORM_ID with that ID.
+I built this site with React 19, Vite 6, and CSS. The interactive skills bubbles and experience timeline show where I've used different tools. Open a project card to explore its workflow, technical choices, and results.
+
+| Project | What I worked on |
+| --- | --- |
+| **NYC Transit Hub** | Turned live MTA data into a dashboard of delays across more than 400 routes. |
+| **MedAI** | Built training and evaluation pipelines for diagnostic models and tracked experiments with MLflow. |
+| **Krishi Junction** | Built a mobile app that helped over 200 users choose crops and fertilizers for local conditions. |
+| **PayerFlowAI** · Prototype | Compared insurance details from a simulated payer portal and phone call to flag discrepancies for review. |
+| **HealOps AI** · In design | Designed a way to distinguish failed pipeline jobs that can safely retry from changes that need an engineer's approval. |
+
+## Run locally
+
+Use Node.js 22 and npm. From a terminal, run the following commands.
+
+```sh
+git clone https://github.com/VidhiAjbani/Portfolio.git
+cd Portfolio
+npm ci
+npm run dev
+```
+
+Open [localhost on port 8765](http://127.0.0.1:8765/). Vite reloads the page as you edit.
+
+## Update the site
+
+| To change | Edit |
+| --- | --- |
+| Bio, projects, skills, experience, and milestones | [src/portfolio.js](src/portfolio.js) |
+| Page sections and contact form | [src/App.jsx](src/App.jsx) |
+| Photo stack and section navigation | [src/Extras.jsx](src/Extras.jsx) |
+| Colors, layout, and responsive styles | [style.css](src/style.css) and [extras.css](src/extras.css) |
+| Personal photos | [src/photos](src/photos) |
+| Résumé, favicon, and mesh artwork | [public](public) |
+
+### Contact delivery
+
+The form uses FormSubmit by default. If delivery is uncertain, the visitor can open a prefilled draft in Gmail or their email app. The form never retries automatically.
+
+To switch to [Formspree](https://formspree.io/), verify the receiving address and copy the ID after `/f/` from the form endpoint. Create `.env.local` in the project root and replace the placeholder below.
 
 ```dotenv
 VITE_FORMSPREE_FORM_ID=YOUR_FORM_ID
 ```
 
-Restart the dev server. For deployment, set the same variable in the host's build environment and rebuild. The form should say "Send via Formspree". The ID is public. Never put an API key or password here.
+Restart Vite and check that the form says **Send via Formspree**. Set the same variable in the hosting provider's build environment before rebuilding. Vite exposes this value to browsers, so use only the public form ID. Keep passwords and API keys out of it.
 
-Each submission goes to one provider only. An acceptance response does not confirm inbox delivery. Before launch, send a message with a distinctive subject and multiline body and check both in Gmail. If delivery is unconfirmed, visitors can open the filled draft and send it themselves.
+### Test and deploy
+
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Build the site and run Playwright checks in Google Chrome across 12 viewport sizes. |
+| `npm run record` | Record desktop and mobile walkthroughs in `recordings/`. |
+| `npm run build` | Generate the production site in `dist/`. |
+| `npm run preview` | Serve the production build locally at the URL shown in the terminal. |
+
+Install Google Chrome before running browser checks. Tests intercept contact requests, so they send no email. Before launch, submit a distinctive subject and a multiline message and verify both in the receiving inbox.
+
+For static hosting, use `npm run build` as the build command and `dist` as the publish directory.
