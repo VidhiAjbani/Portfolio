@@ -64,7 +64,7 @@ function Hero() {
           fetchPriority="high"
         />
       </div>
-      <a className="logo" href="#home" aria-label="Vidhi Ajbani home">
+      <a className="logo" href="#home" aria-label="V° — Vidhi Ajbani home">
         V<sup>°</sup>
       </a>
       <a className="cta" href="#contact">
@@ -89,11 +89,11 @@ function Hero() {
         </a>
         <a
           href="https://www.linkedin.com/in/vidhi-ajbani-5858b1200/"
-          aria-label="LinkedIn"
+          aria-label="in — LinkedIn"
         >
           in
         </a>
-        <a href="https://github.com/VidhiAjbani" aria-label="GitHub">
+        <a href="https://github.com/VidhiAjbani" aria-label="GH — GitHub">
           GH
         </a>
       </div>
@@ -106,7 +106,8 @@ function Hero() {
         </h1>
         <div className="role">AI Engineer</div>
       </div>
-      <a className="stack" href="#skills" aria-label="See technical skills">
+      <a className="stack" href="#skills">
+        <span className="sr-only">See technical skills</span>
         <i>Py</i>
         <i>TS</i>
         <i>⚛</i>
@@ -383,14 +384,14 @@ function Experience() {
             <a
               key={job.id}
               href={`#${job.id}`}
-              aria-label={job.title}
               aria-current={active === job.id ? "location" : undefined}
             >
-              <span className="role-index" aria-hidden="true">
-                0{i + 1}
-              </span>
+              <span className="role-index">0{i + 1}</span>
               <span className="role-label">{job.title}</span>
-              <span className="short-role">{job.shortTitle}</span>
+              <span className="short-role">
+                {job.shortTitle}
+                <span className="sr-only"> — {job.title}</span>
+              </span>
             </a>
           ))}
         </nav>

@@ -121,6 +121,7 @@ export function PhotoStack() {
     <button
       type="button"
       className="photos"
+      aria-live="polite"
       onPointerDown={(event) => {
         if (!event.isPrimary || event.button !== 0) return;
         swiped.current = false;
@@ -142,8 +143,8 @@ export function PhotoStack() {
       onClick={(event) => {
         if (!swiped.current || event.detail === 0) flip();
       }}
-      aria-label="Show next photo"
     >
+      <span className="sr-only">Show next photo. Currently showing</span>
       {[0, 1].map((i) => (
         <span
           key={i}
@@ -167,9 +168,6 @@ export function PhotoStack() {
       ))}
       <span className="swap" aria-hidden="true">
         ↻
-      </span>
-      <span className="sr-only" aria-live="polite">
-        {front ? "Travel" : "New York"}, {front + 1} of 2
       </span>
     </button>
   );

@@ -152,7 +152,7 @@ i {
 i:last-child {
   color: var(--cyan);
 }
-i:nth-child(3) {
+.stack i:nth-of-type(3) {
   color: #6fe4ff;
   font-size: 21px;
 }

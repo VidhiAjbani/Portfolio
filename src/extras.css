@@ -378,6 +378,9 @@
   main section h2 span {
     opacity: 0.32;
   }
+  #contact h2 span {
+    opacity: 0.45;
+  }
 }
 @media (max-width: 720px) {
   .mesh {

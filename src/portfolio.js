@@ -444,7 +444,7 @@ export const milestones = [
         name: "Trekking Club",
         role: "Report Team Head",
         description:
-          "I led the team that turned our club?s treks and activities into written reports. Our job was to bring the details of each outing together in one place so members could look back on what the club had done.",
+          "I led the team that turned our club’s treks and activities into written reports. Our job was to bring the details of each outing together in one place so members could look back on what the club had done.",
       },
     ],
   },
