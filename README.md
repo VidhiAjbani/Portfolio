@@ -67,4 +67,4 @@ Install Google Chrome before running browser checks. Tests intercept contact req
 
 For static hosting, use `npm run build` as the build command and `dist` as the publish directory.
 
-Set `VITE_SITE_URL` to the full public HTTPS address of the portfolio in the hosting provider's build environment, including any subdirectory. Rebuild after changing domains. This sets the canonical URL and absolute social preview links. Without a domain the build uses a relative preview image and omits the canonical URL.
+Production builds use `https://vidhiajbani.com/` for the canonical URL and social preview links. To change domains, set `VITE_SITE_URL` to the new public HTTPS address in the hosting provider's build environment and rebuild. The domain also needs to be connected in the hosting dashboard and DNS.

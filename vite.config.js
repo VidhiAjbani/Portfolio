@@ -2,7 +2,9 @@
 import react from "@vitejs/plugin-react";
 
 export default defineConfig(({ mode }) => {
-  const siteUrl = loadEnv(mode, process.cwd()).VITE_SITE_URL?.trim();
+  const siteUrl =
+    loadEnv(mode, process.cwd()).VITE_SITE_URL?.trim() ||
+    (mode === "production" ? "https://vidhiajbani.com/" : "");
   const tags = [];
   let image = "portfolio-preview.jpg";
   if (siteUrl) {
