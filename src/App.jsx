@@ -1,3 +1,4 @@
+import { contactEndpoint } from "./contact.js";
 import { PhotoStack, SectionGuide } from "./Extras";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -668,11 +669,7 @@ function CopyEmail() {
   );
 }
 const inbox = "vidhiajbani22@gmail.com";
-const formId = import.meta.env.VITE_FORMSPREE_FORM_ID?.trim();
-const provider = formId ? "Formspree" : "FormSubmit";
-const endpoint = formId
-  ? "https://formspree.io/f/" + encodeURIComponent(formId)
-  : "https://formsubmit.co/ajax/" + inbox;
+const endpoint = contactEndpoint(import.meta.env.VITE_FORMSPREE_FORM_ID);
 function Contact() {
   const [status, setStatus] = useState("idle");
   const [draft, setDraft] = useState("");
@@ -729,33 +726,12 @@ function Contact() {
     const delayNotice = setTimeout(() => setStatus("slow"), 8000);
     const timer = setTimeout(() => controller.abort(), 60000);
     try {
-      // FormSubmit reserves _subject for the email header. Keep a visible copy in the table.
-      const subject = fields
-        .get("subject")
-        .trim()
-        .replace(/[\r\n]+/g, " ");
-      const payload = formId
-        ? new URLSearchParams({
-            name: fields.get("name"),
-            email: fields.get("email"),
-            subject,
-            message: fields.get("message"),
-            _gotcha: fields.get("_honey"),
-          })
-        : new URLSearchParams({
-            _subject: subject,
-            _template: "table",
-            _honey: fields.get("_honey"),
-            Name: fields.get("name"),
-            email: fields.get("email"),
-            Subject: subject,
-            Message: fields.get("message"),
-          });
+      fields.set("subject", fields.get("subject").trim());
       const response = await fetch(endpoint, {
         redirect: "error",
         method: "POST",
         headers: { Accept: "application/json" },
-        body: payload,
+        body: fields,
         signal: controller.signal,
       });
       if (response.status >= 500) {
@@ -765,12 +741,7 @@ function Contact() {
       const data = await response.json();
       if (/activat|confirm your email/i.test(data?.message || "")) {
         setStatus("activation");
-      } else if (
-        response.ok &&
-        (formId
-          ? data?.ok === true
-          : data?.success === true || data?.success === "true")
-      ) {
+      } else if (response.ok && data?.ok === true) {
         form.reset();
         setDraft("");
         setStatus("accepted");
@@ -812,7 +783,7 @@ function Contact() {
       >
         <input
           type="text"
-          name="_honey"
+          name="_gotcha"
           hidden
           tabIndex="-1"
           autoComplete="off"
@@ -866,7 +837,7 @@ function Contact() {
         </div>
         <div className="delivery" role="status" aria-live="polite">
           {status === "idle" && (
-            <small>Send via {provider} or open a draft to send yourself.</small>
+            <small>Send via Formspree or open a draft to send yourself.</small>
           )}
           {status === "sending" && (
             <p>Sending your message. Please keep this page open.</p>
@@ -892,7 +863,7 @@ function Contact() {
             </p>
           )}
           {status === "accepted" && (
-            <p>Thanks! {provider} accepted your message for delivery.</p>
+            <p>Thanks! Formspree accepted your message for delivery.</p>
           )}
           {["activation", "unknown", "failed", "unavailable"].includes(
             status,

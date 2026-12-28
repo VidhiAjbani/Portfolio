@@ -1,3 +1,4 @@
+import { contactEndpoint } from "./src/contact.js";
 import { loadEnv, preview } from "vite";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -12,7 +13,11 @@ try {
   for (const script of process.argv.slice(2)) {
     const child = spawn(process.execPath, [script], {
       stdio: "inherit",
-      env: { ...process.env, TEST_URL: url, TEST_FORM_ID: formId || "" },
+      env: {
+        ...process.env,
+        TEST_URL: url,
+        TEST_ENDPOINT: contactEndpoint(formId),
+      },
     });
     const [code] = await once(child, "exit");
     if (code !== 0) {

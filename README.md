@@ -44,9 +44,9 @@ Open [localhost on port 8765](http://127.0.0.1:8765/). Vite reloads the page as 
 
 ### Contact delivery
 
-The form uses FormSubmit by default. If delivery is uncertain, the visitor can open a prefilled draft in Gmail or their email app. The form never retries automatically.
+The contact form sends each message once to [Formspree](https://formspree.io/). The default public form ID is in [src/contact.js](src/contact.js). Manage the notification address in the Formspree dashboard. If delivery is uncertain, visitors can open a prefilled draft in Gmail or their email app.
 
-To switch to [Formspree](https://formspree.io/), verify the receiving address and copy the ID after `/f/` from the form endpoint. Create `.env.local` in the project root and replace the placeholder below.
+To use a different form, copy the ID after `/f/` from its endpoint and set it in `.env.local` at the project root.
 
 ```dotenv
 VITE_FORMSPREE_FORM_ID=YOUR_FORM_ID

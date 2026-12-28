@@ -10,10 +10,8 @@ async function test() {
   });
   try {
     const errors = [];
-    const id = process.env.TEST_FORM_ID;
-    const endpoint = id
-      ? "https://formspree.io/f/" + id
-      : "https://formsubmit.co/ajax/vidhiajbani22@gmail.com";
+    const endpoint =
+      process.env.TEST_ENDPOINT || "https://formspree.io/f/xljnzbpe";
     for (const [width, height] of [
       [320, 568],
       [768, 1024],
@@ -209,17 +207,9 @@ async function test() {
         const req = route.request();
         const payload = new URLSearchParams(req.postData());
         assert.equal(req.method(), "POST");
-        if (id) {
-          for (const [key, value] of Object.entries(sample))
-            assert.equal(payload.get(key), value);
-        } else {
-          assert.equal(payload.get("_subject"), sample.subject);
-          assert.equal(payload.get("_template"), "table");
-          assert.equal(payload.get("Name"), sample.name);
-          assert.equal(payload.get("email"), sample.email);
-          assert.equal(payload.get("Subject"), sample.subject);
-          assert.equal(payload.get("Message"), sample.message);
-        }
+        assert.equal(payload.get("_gotcha"), "");
+        for (const [key, value] of Object.entries(sample))
+          assert.equal(payload.get(key), value);
         attempts++;
         if (outcome === "server-error")
           return route.fulfill({
@@ -244,12 +234,9 @@ async function test() {
       for (const [reply, expected] of [
         ["server-error", "server error"],
         ["offline", "could not be confirmed"],
-        [
-          { success: "false", message: "Please activate the form" },
-          "activation",
-        ],
-        [{ success: false }, "declined"],
-        [id ? { ok: true } : { success: "true" }, "accepted"],
+        [{ ok: false, message: "Please activate the form" }, "activation"],
+        [{ ok: false }, "declined"],
+        [{ ok: true }, "accepted"],
       ]) {
         outcome = reply;
         await page.click("form button[type=submit]");
@@ -296,7 +283,7 @@ async function test() {
             release = resolve;
           });
           await route.fulfill({
-            json: id ? { ok: true } : { success: true },
+            json: { ok: true },
             headers: { "Access-Control-Allow-Origin": "*" },
           });
         });

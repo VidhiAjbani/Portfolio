@@ -69,17 +69,13 @@ const { chromium } = require(process.env.PW || "playwright");
         const fields = new URLSearchParams(request.postData());
         intercepted =
           request.url() ===
-            (process.env.TEST_FORM_ID
-              ? "https://formspree.io/f/" + process.env.TEST_FORM_ID
-              : "https://formsubmit.co/ajax/vidhiajbani22@gmail.com") &&
+            (process.env.TEST_ENDPOINT || "https://formspree.io/f/xljnzbpe") &&
           request.method() === "POST" &&
           fields.get("email") === "test@example.com" &&
-          fields.get(process.env.TEST_FORM_ID ? "message" : "Message") ===
-            "test" &&
-          fields.get(process.env.TEST_FORM_ID ? "subject" : "_subject") ===
-            "test";
+          fields.get("message") === "test" &&
+          fields.get("subject") === "test";
         await route.fulfill({
-          json: { ok: true, success: true },
+          json: { ok: true },
           headers: { "Access-Control-Allow-Origin": "*" },
         });
       });
