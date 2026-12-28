@@ -1,0 +1,22 @@
+{
+  "name": "vidhi-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 8765 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vite build && node run-tests.js check.cjs smoke.cjs",
+    "record": "vite build && node run-tests.js review.cjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "prettier": "^3.6.0",
+    "playwright": "^1.55.0"
+  }
+}
