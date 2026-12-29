@@ -58,7 +58,7 @@ Restart Vite and check that the form says **Send via Formspree**. Set the same v
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Build the site and run Playwright checks in Google Chrome across 12 viewport sizes. |
+| `npm test` | Build the site and run Playwright checks in Google Chrome across 13 viewport sizes. |
 | `npm run record` | Record desktop and mobile walkthroughs in `recordings/`. |
 | `npm run build` | Generate the production site in `dist/`. |
 | `npm run preview` | Serve the production build locally at the URL shown in the terminal. |

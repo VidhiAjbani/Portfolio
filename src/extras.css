@@ -839,3 +839,114 @@
   padding: 4px 0;
   min-width: 0;
 }
+
+/* Keep the original left rail in the page margin as sections scroll past. */
+@media screen {
+  #home {
+    --left: 4.5%;
+    z-index: 4;
+  }
+  #home .logo {
+    font-size: clamp(40px, 5vw, 56px);
+  }
+  #home .logo,
+  #home nav,
+  #home .social {
+    position: fixed;
+    z-index: 1;
+  }
+}
+@media screen and (min-width: 721px) and (max-height: 600px) {
+  #home nav {
+    top: 45%;
+    gap: 14px;
+    font-size: 14px;
+  }
+  #home .logo {
+    font-size: 42px;
+  }
+}
+
+/* On phones the controls share a fixed header above the content. */
+@media screen and (max-width: 720px), screen and (max-height: 480px) {
+  :root {
+    --bar-height: 100px;
+    scroll-padding-top: var(--bar-height);
+  }
+  #home::after {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--bar-height);
+    background: var(--bg);
+    border-bottom: 1px solid #ffffff18;
+  }
+  #home .logo {
+    top: 12px;
+    left: 6%;
+    font-size: 36px;
+    transform: none;
+  }
+  #home .cta {
+    position: fixed;
+    z-index: 1;
+    top: 10px;
+    right: 6%;
+    min-width: 0;
+    padding: 10px 14px;
+  }
+  #home .social {
+    display: flex;
+    top: 10px;
+    left: 43%;
+    bottom: auto;
+    transform: translateX(-50%);
+    gap: 3px;
+  }
+  #home .social::before {
+    display: none;
+  }
+  #home .social a {
+    width: 36px;
+    height: 36px;
+  }
+  #home nav {
+    top: 54px;
+    left: 6%;
+    width: 88%;
+    writing-mode: horizontal-tb;
+    transform: none;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0;
+    font-size: clamp(12px, 3.6vw, 15px);
+  }
+  #home nav a {
+    padding: 10px 0;
+  }
+}
+@media screen and (min-width: 560px) and (max-height: 480px) {
+  :root {
+    --bar-height: 58px;
+  }
+  #home .logo {
+    left: 2%;
+  }
+  #home nav {
+    top: 8px;
+    left: 11%;
+    width: calc(87% - 220px);
+    font-size: 13px;
+  }
+  #home .social {
+    left: auto;
+    right: calc(2% + 96px);
+    transform: none;
+  }
+  #home .cta {
+    right: 2%;
+  }
+  .career-index {
+    position: static;
+  }
+}

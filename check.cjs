@@ -9,6 +9,7 @@ const sizes = [
   [667, 375],
   [720, 900],
   [721, 600],
+  [844, 390],
   [768, 1024],
   [951, 640],
   [1280, 720],
@@ -88,6 +89,29 @@ async function run() {
           if (r.left < -1 || r.right > innerWidth + 1)
             failures.push("clipped " + el.outerHTML.slice(0, 42));
         }
+        const fixed = [
+          ...document.querySelectorAll(
+            "header .logo, header nav a, header .social a",
+          ),
+        ];
+        const initial = fixed.map(rect);
+        for (const section of document.querySelectorAll("main > section")) {
+          section.scrollIntoView({ behavior: "instant" });
+          fixed.forEach((link, index) => {
+            const box = rect(link);
+            const hit = document.elementFromPoint(
+              box.left + box.width / 2,
+              box.top + box.height / 2,
+            );
+            if (
+              Math.abs(initial[index].top - box.top) > 1 ||
+              Math.abs(initial[index].left - box.left) > 1 ||
+              !link.contains(hit)
+            )
+              failures.push(section.id + " fixed link " + link.textContent);
+          });
+        }
+        scrollTo({ top: 0, behavior: "instant" });
         if (document.getAnimations().length)
           failures.push("animations despite reduced motion");
         return failures;
