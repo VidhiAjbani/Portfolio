@@ -29,7 +29,7 @@
     filter: brightness(1.42);
   }
   header h1 span:first-child,
-  .section-heading {
+  .section-heading > span {
     background: linear-gradient(
       105deg,
       var(--cyan) 5%,
@@ -43,10 +43,26 @@
     padding-right: 0.05em;
   }
   .section-heading {
+    width: fit-content;
+    max-width: 100%;
     line-height: 1.08;
-    filter: drop-shadow(
-      0 0.045em 0.16em color-mix(in srgb, var(--cyan) 32%, transparent)
-    );
+    position: relative;
+    isolation: isolate;
+  }
+  .section-heading > span {
+    display: block;
+    filter: drop-shadow(0 0.055em 0.055em #010611cc);
+  }
+  .section-heading::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset: 0.2em 0 0;
+    border-radius: 50%;
+    background: linear-gradient(100deg, var(--cyan), var(--end, #a19aff));
+    filter: blur(0.32em);
+    opacity: 0.39;
   }
   header h1 span:first-child {
     padding-bottom: 0.08em;

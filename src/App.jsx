@@ -27,7 +27,11 @@ function NewYorkTime() {
 }
 
 function Heading({ children }) {
-  return <h2 className="section-heading">{children}</h2>;
+  return (
+    <h2 className="section-heading">
+      <span>{children}</span>
+    </h2>
+  );
 }
 function Hero() {
   return (
