@@ -6,9 +6,6 @@
   overflow: hidden;
 }
 @media screen {
-  #home {
-    background: radial-gradient(ellipse at 70% 42%, #27205070, transparent 60%);
-  }
   .mesh:after {
     content: "";
     position: absolute;
@@ -355,15 +352,20 @@
 }
 @media screen {
   .mesh {
-    background: #040910;
-    -webkit-mask-image:
-      linear-gradient(to top, transparent, #000 15%),
-      linear-gradient(to right, transparent 14%, #000 38%);
-    mask-image:
-      linear-gradient(to top, transparent, #000 15%),
-      linear-gradient(to right, transparent 14%, #000 38%);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
+    background:
+      radial-gradient(ellipse 49% 38% at 73% 38%, #27205090, transparent),
+      var(--bg);
+  }
+  .mesh img {
+    --soft-edge: radial-gradient(
+      circle closest-side,
+      black 35%,
+      #000a 60%,
+      #0002 78%,
+      transparent 96%
+    );
+    -webkit-mask-image: var(--soft-edge);
+    mask-image: var(--soft-edge);
   }
   .mesh:after {
     opacity: 0.78;
@@ -383,20 +385,14 @@
   }
 }
 @media (max-width: 720px) {
-  .mesh {
-    -webkit-mask-image: linear-gradient(
+  #home .mesh {
+    transform-origin: 58% 45%;
+    --fade: linear-gradient(
       to bottom,
       transparent,
-      #000 32%,
-      #000 82%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      #000 32%,
-      #000 82%,
-      transparent
+      #000 28%,
+      #000 48%,
+      transparent 88%
     );
   }
 }
@@ -673,23 +669,12 @@
 .coursework {
   margin-top: 22px;
 }
-.coursework summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  list-style: none;
-  padding: 12px 0;
-  border-top: 1px solid #ffffff26;
-}
-.coursework summary::-webkit-details-marker {
-  display: none;
-}
-.coursework summary:after {
-  content: "+";
-  font-size: 22px;
-}
-.coursework[open] summary:after {
-  content: "−";
+.coursework h4 {
+  margin: 0 0 14px;
+  color: var(--cyan);
+  font:
+    600 16px/1.4 Arial,
+    sans-serif;
 }
 .coursework .tech-tags li {
   color: var(--cyan);
@@ -700,9 +685,6 @@
   align-items: start;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .coursework[open] ul {
-    animation: story-in 0.25s ease-out;
-  }
   .browse-projects button:active {
     transform: scale(0.9);
   }
@@ -844,7 +826,6 @@
 @media screen {
   #home {
     --left: 4.5%;
-    z-index: 4;
   }
   #home .logo {
     font-size: clamp(40px, 5vw, 56px);
@@ -948,5 +929,192 @@
   }
   .career-index {
     position: static;
+  }
+}
+
+/* Let the hero and section artwork share one canvas behind the content. */
+@media screen {
+  #root {
+    isolation: isolate;
+    overflow-x: clip;
+  }
+  #home .logo,
+  #home .social,
+  #home nav,
+  #home .cta {
+    z-index: 6;
+  }
+  #home::after {
+    z-index: 5;
+  }
+  main > section {
+    position: relative;
+  }
+  main > section::after {
+    --wash: color-mix(in srgb, var(--cyan) 13%, transparent);
+    content: "";
+    position: absolute;
+    z-index: -2;
+    pointer-events: none;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -10%;
+    bottom: -10%;
+    background: radial-gradient(
+      ellipse 58% 49% at 98% 50%,
+      var(--wash),
+      transparent
+    );
+  }
+  #skills::after,
+  #leadership::after {
+    background:
+      radial-gradient(
+          circle,
+          color-mix(in srgb, var(--cyan) 27%, transparent) 1px,
+          transparent 1.3px
+        )
+        0 0/26px 26px,
+      linear-gradient(110deg, var(--wash), transparent);
+    mask-image: radial-gradient(ellipse 70% 48% at 5% 50%, black, transparent);
+  }
+  #experience::after,
+  #education::after,
+  #contact::after {
+    background:
+      repeating-radial-gradient(
+        ellipse 55% 65% at 110% 50%,
+        transparent 0 20px,
+        var(--wash) 21px,
+        transparent 22px
+      ),
+      radial-gradient(ellipse at right, var(--wash), transparent);
+    mask-image: radial-gradient(ellipse 62% 49% at right, black, transparent);
+  }
+  #work::after {
+    background:
+      radial-gradient(ellipse 55% 36% at left 36%, var(--wash), transparent),
+      radial-gradient(ellipse 65% 30% at right 70%, #695fff29, transparent);
+  }
+  #education::after,
+  #leadership::after {
+    transform: translateX(-50%) scaleX(-1);
+  }
+  #contact::after {
+    background:
+      repeating-radial-gradient(
+        ellipse at 16% 100%,
+        transparent 0 17px,
+        #55ffea24 18px,
+        transparent 19px
+      ),
+      linear-gradient(30deg, #0e9a9840, #6e48cc33);
+    mask-image: radial-gradient(ellipse 72% 49% at 15% 50%, black, transparent);
+    bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .route {
+    stroke-dasharray: 100;
+    animation: route-trace 5s ease-in-out infinite;
+  }
+  .route:nth-child(2) {
+    animation-delay: -3.8s;
+  }
+  .route:nth-child(3) {
+    animation-delay: -3.1s;
+  }
+  .sprout {
+    transform-origin: 240px 195px;
+    animation: grow 5s ease-in-out infinite;
+  }
+  .field-row {
+    animation: furrow 4s ease-in-out infinite;
+  }
+  .signal {
+    animation: transmit 1.6s linear infinite;
+  }
+  .verified,
+  .expression {
+    stroke-dasharray: 100;
+    animation: confirm 4s ease-in-out infinite;
+  }
+  .recovery,
+  .retry {
+    stroke-dasharray: 100;
+    animation: route-trace 5s ease-in-out infinite;
+  }
+  .retry {
+    animation-delay: -3.4s;
+  }
+  .warning {
+    animation: alert-ring 2.5s ease-in-out infinite;
+  }
+  .reaction {
+    animation: float-bubble 4s ease-in-out infinite;
+  }
+  .reaction:nth-child(2),
+  .reaction:nth-child(2) .expression {
+    animation-delay: -2s;
+  }
+  @keyframes route-trace {
+    0% {
+      stroke-dashoffset: 100;
+    }
+    52%,
+    77% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -100;
+    }
+  }
+  @keyframes grow {
+    0%,
+    100% {
+      transform: scale(0.82) rotate(-4deg);
+    }
+    55% {
+      transform: scale(1.04) rotate(2deg);
+    }
+  }
+  @keyframes furrow {
+    50% {
+      transform: translateY(6px);
+      stroke: #aaff8d;
+    }
+  }
+  @keyframes transmit {
+    to {
+      stroke-dashoffset: -56;
+    }
+  }
+  @keyframes confirm {
+    0%,
+    12%,
+    100% {
+      stroke-dashoffset: 100;
+    }
+    40%,
+    86% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes alert-ring {
+    50% {
+      stroke-width: 8;
+      stroke: #76ffe3;
+    }
+  }
+  @keyframes float-bubble {
+    0%,
+    100% {
+      translate: 0 5px;
+    }
+    50% {
+      translate: 0 -8px;
+    }
   }
 }

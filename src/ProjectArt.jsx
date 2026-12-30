@@ -1,4 +1,4 @@
-﻿function Illustration({ name, badge, children }) {
+function Illustration({ name, badge, children }) {
   return (
     <div className={"visual " + name} aria-hidden="true">
       <svg
@@ -27,12 +27,14 @@ export const additionalArtwork = {
         strokeWidth="3"
       />
       <path
+        className="sprout"
         d="M240 199V108 M240 151Q155 144 157 73Q235 75 240 151 M240 114Q246 43 323 42Q323 109 240 114"
         fill="#144e48"
         stroke="#70ffb9"
         strokeWidth="5"
       />
       <path
+        className="sprout"
         d="M188 101L240 151M240 114L294 66"
         stroke="#a8ff9e"
         strokeWidth="4"
@@ -40,6 +42,8 @@ export const additionalArtwork = {
       {Array.from({ length: 8 }, (_, i) => (
         <path
           key={i}
+          className="field-row"
+          style={{ animationDelay: `${i * 0.14}s` }}
           d={`M-10 ${145 + 18 * i} Q90 ${139 + 17 * i} 240 ${192 + 10 * i} Q370 ${150 + 14 * i} 490 ${145 + 18 * i}`}
           stroke="#51f9d2"
           opacity={1 - i * 0.1}
@@ -51,6 +55,7 @@ export const additionalArtwork = {
   payerflow: (
     <Illustration name="payerflow" badge="Verification prototype">
       <path
+        className="signal"
         stroke="#84d5ff"
         strokeWidth="4"
         strokeDasharray="6 8"
@@ -66,7 +71,13 @@ export const additionalArtwork = {
         strokeWidth="5"
         fill="#112d52"
       />
-      <path d="M316 128L336 148L374 106" stroke="#62ffd0" strokeWidth="9" />
+      <path
+        className="verified"
+        pathLength="100"
+        d="M316 128L336 148L374 106"
+        stroke="#62ffd0"
+        strokeWidth="9"
+      />
     </Illustration>
   ),
   healops: (
@@ -75,11 +86,15 @@ export const additionalArtwork = {
       <path
         stroke="#69ffd1"
         strokeWidth="5"
+        className="recovery"
+        pathLength="100"
         d="M84 131V90Q84 48 126 48H354Q396 48 396 90V130M383 92L396 105L409 92"
       />
       <path
         stroke="#ab94ff"
         strokeWidth="5"
+        className="retry"
+        pathLength="100"
         d="M396 130V171Q396 209 352 209H166M182 196L166 209L182 222"
       />
       {[84, 396].map((x) => (
@@ -96,6 +111,7 @@ export const additionalArtwork = {
         />
       ))}
       <circle
+        className="warning"
         cx="240"
         cy="130"
         r="44"
@@ -111,12 +127,17 @@ export const additionalArtwork = {
       {[-1, 1].map((dir, i) => (
         <g
           key={dir}
+          className="reaction"
           transform={`translate(${240 + dir * 96} 119)`}
           stroke={i ? "#fa91d8" : "#76ffe0"}
           strokeWidth="5"
         >
           <path d="M-45 -63H45Q73 -63 73 -35V30Q73 58 45 58H-25L-53 84V58Q-73 55 -73 30V-35Q-73 -63 -45 -63Z" />
-          <path d={`M-26 -21V-13M26 -21V-13M-26 15Q0 ${i ? -10 : 43} 26 15`} />
+          <path
+            className="expression"
+            pathLength="100"
+            d={`M-26 -21V-13M26 -21V-13M-26 15Q0 ${i ? -10 : 43} 26 15`}
+          />
         </g>
       ))}
     </Illustration>

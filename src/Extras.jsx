@@ -1,3 +1,4 @@
+import { Arrow } from "./Arrow";
 import { useState, useEffect, useRef } from "react";
 
 const images = import.meta.glob(
@@ -167,7 +168,7 @@ export function PhotoStack() {
         </span>
       ))}
       <span className="swap" aria-hidden="true">
-        ↻
+        <Arrow direction="replay" />
       </span>
     </button>
   );

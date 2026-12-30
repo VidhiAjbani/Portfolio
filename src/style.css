@@ -27,13 +27,12 @@ header {
   height: 100vh;
   height: 100dvh;
   min-height: 570px;
-  isolation: isolate;
   --left: 6.4%;
 }
 .mesh img {
   position: absolute;
   left: 73%;
-  top: 54%;
+  top: 38%;
   transform: translate(-50%, -50%);
   width: min(112vw, 177svh);
   height: auto;
@@ -41,7 +40,7 @@ header {
 @media (max-width: 720px) {
   .mesh img {
     left: 58%;
-    top: 65%;
+    top: 45%;
     width: 202vw;
   }
 }
@@ -50,9 +49,12 @@ header {
   pointer-events: none;
   position: absolute;
   width: 100%;
-  height: 100%;
+  height: 142%;
+  top: 0;
   z-index: -1;
-  mask-image: linear-gradient(to top, transparent, #000 15%);
+  --fade: linear-gradient(to bottom, #000 44%, #000b 60%, transparent 91%);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
 }
 header a,
 header nav,
@@ -70,9 +72,17 @@ header nav a {
   color: var(--cyan);
   letter-spacing: -6px;
 }
-sup {
-  font: normal 34px Arial;
-  vertical-align: top;
+.logo img {
+  display: block;
+  width: 1.12em;
+  height: auto;
+}
+.arrow {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+  flex-shrink: 0;
 }
 button,
 .cta {
@@ -233,7 +243,11 @@ small {
   background: url(/mesh.webp) 70% center/cover no-repeat;
   opacity: 0.4;
   z-index: -1;
-  mask-image: radial-gradient(ellipse at left, #000, transparent 75%);
+  mask-image: radial-gradient(
+    ellipse 90% 50% at left center,
+    #000,
+    transparent
+  );
 }
 label {
   display: block;
@@ -385,11 +399,11 @@ h1 span:nth-child(2) {
 @keyframes meshIn {
   from {
     opacity: 0;
-    transform: scale(1.22) rotate(-8deg);
+    transform: scale(1.16);
   }
   to {
     opacity: 1;
-    transform: scale(1) rotate(0);
+    transform: scale(1);
   }
 }
 @keyframes gridOut {
@@ -399,16 +413,13 @@ h1 span:nth-child(2) {
 }
 @keyframes drift {
   to {
-    translate: 0 18%;
-    rotate: 8deg;
-    scale: 1.12;
+    translate: 0 4%;
+    scale: 1.05;
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  header {
-    overflow: clip;
-  }
   header:before {
+    mask-image: linear-gradient(black 50%, transparent);
     content: "";
     position: absolute;
     inset: 0;
@@ -424,7 +435,7 @@ h1 span:nth-child(2) {
     animation: gridOut 1.15s 0.4s forwards;
   }
   .mesh {
-    transform-origin: 75% 54%;
+    transform-origin: 73% 38%;
     animation: meshIn 1.45s 0.2s cubic-bezier(0.2, 0.7, 0.18, 1) backwards;
   }
   h1 span {
@@ -611,7 +622,6 @@ aside h3 {
   color: white;
 }
 aside a,
-summary,
 .download {
   font:
     15px Consolas,
@@ -806,7 +816,7 @@ form small {
   .visual svg {
     transition: transform 0.65s;
   }
-  .projects article:hover svg {
+  .projects article:hover .visual svg {
     transform: scale(1.08);
   }
   .med path:last-of-type {
@@ -956,7 +966,6 @@ input[hidden] {
   h2 span,
   #about:before,
   .visual,
-  summary,
   .download {
     display: none;
   }

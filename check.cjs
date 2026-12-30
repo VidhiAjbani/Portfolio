@@ -140,14 +140,34 @@ async function run() {
     }
     for (const width of [1366, 390]) {
       await page.setViewportSize({ width, height: 768 });
-      for (const summary of await page.locator(".coursework summary").all()) {
-        await summary.click();
-        assert.equal(
-          await summary.locator("..").locator("li:visible").count(),
-          5,
-        );
-        await summary.click();
-      }
+      assert.equal(await page.locator(".coursework summary").count(), 0);
+      assert.deepEqual(
+        await page
+          .locator(".coursework")
+          .evaluateAll((groups) =>
+            groups.map(
+              (group) =>
+                [...group.querySelectorAll("li")].filter(
+                  (el) => el.getClientRects().length,
+                ).length,
+            ),
+          ),
+        [6, 7],
+      );
+      assert.equal(
+        await page
+          .locator(
+            'a:is([href^="http"],[href^="mailto:"]):not([target="_blank"][rel~="noopener"])',
+          )
+          .count(),
+        0,
+      );
+      assert.equal(
+        await page
+          .locator("body")
+          .evaluate((el) => /[\u2190-\u21ff]/.test(el.textContent)),
+        false,
+      );
       const triggers = await page.locator(".project-open").all();
       assert.equal(triggers.length, 6);
       const dialog = page.locator("dialog[open]");

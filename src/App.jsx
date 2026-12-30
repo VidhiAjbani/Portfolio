@@ -1,3 +1,4 @@
+import { Arrow } from "./Arrow";
 import { contactEndpoint } from "./contact.js";
 import { PhotoStack, SectionGuide } from "./Extras";
 import { useEffect, useState, useRef } from "react";
@@ -64,11 +65,11 @@ function Hero() {
           fetchPriority="high"
         />
       </div>
-      <a className="logo" href="#home" aria-label="V° — Vidhi Ajbani home">
-        V<sup>°</sup>
+      <a className="logo" href="#home" aria-label="Vidhi Ajbani home">
+        <img src="favicon.svg" alt="VA" width="64" height="48" />
       </a>
       <a className="cta" href="#contact">
-        Contact ↗
+        Contact <Arrow />
       </a>
       <nav aria-label="Main">
         <a href="#about">About Me</a>
@@ -84,16 +85,28 @@ function Hero() {
         </a>
       </nav>
       <div className="social">
-        <a href="mailto:vidhiajbani22@gmail.com" aria-label="Email Vidhi">
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="mailto:vidhiajbani22@gmail.com"
+          aria-label="Email Vidhi"
+        >
           @
         </a>
         <a
+          target="_blank"
+          rel="noopener noreferrer"
           href="https://www.linkedin.com/in/vidhi-ajbani-5858b1200/"
           aria-label="in — LinkedIn"
         >
           in
         </a>
-        <a href="https://github.com/VidhiAjbani" aria-label="GH — GitHub">
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://github.com/VidhiAjbani"
+          aria-label="GH — GitHub"
+        >
           GH
         </a>
       </div>
@@ -126,14 +139,20 @@ const artwork = {
       <svg viewBox="0 0 480 260" fill="none" strokeWidth="8">
         <path
           stroke="#9694ff"
+          className="route"
+          pathLength="100"
           d="M-10 45H94Q114 45 131 62L285 216Q300 231 321 231H490"
         />
         <path
           stroke="#27f6ca"
+          className="route"
+          pathLength="100"
           d="M-10 207H122Q142 207 160 189L280 69Q296 53 316 53H490"
         />
         <path
           stroke="#46aaff"
+          className="route"
+          pathLength="100"
           d="M86 270V164Q86 144 106 144H325Q345 144 360 129L490 -1"
         />
         <g stroke="#092533" strokeWidth="4" fill="white">
@@ -190,7 +209,10 @@ function ProjectDetails({ project: initial }) {
           dialog.current.querySelector(".project-body").scrollTop = 0;
         }}
       >
-        View details <span aria-hidden="true">↗</span>
+        View details{" "}
+        <span aria-hidden="true">
+          <Arrow />
+        </span>
       </button>
       <dialog
         ref={dialog}
@@ -322,8 +344,13 @@ function ProjectDetails({ project: initial }) {
               </div>
             ))}
             {project.url && (
-              <a className="download" href={project.url}>
-                {project.linkLabel} ↗
+              <a
+                className="download"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={project.url}
+              >
+                {project.linkLabel} <Arrow />
               </a>
             )}
           </div>
@@ -345,8 +372,13 @@ function Projects() {
             <p>{project.summary}</p>
             <ProjectDetails project={project} />
             {project.id === publication.id && (
-              <a className="paper-link" href={publication.url}>
-                Read paper ↗
+              <a
+                className="paper-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={publication.url}
+              >
+                Read paper <Arrow />
               </a>
             )}
           </article>
@@ -491,11 +523,19 @@ function About() {
             type="button"
             onClick={() => setIndex((index + 1) % stops.length)}
           >
-            {index === stops.length - 1 ? "Ride again ↻" : "Next stop →"}
+            {index === stops.length - 1 ? (
+              <>
+                Ride again <Arrow direction="replay" />
+              </>
+            ) : (
+              <>
+                Next stop <Arrow direction="right" />
+              </>
+            )}
           </button>
         </div>
         <a className="download" href="Vidhi_Ajbani_Resume.pdf" download>
-          Download résumé ↓
+          Download résumé <Arrow direction="down" />
         </a>
       </div>
     </section>
@@ -504,14 +544,14 @@ function About() {
 
 function Coursework({ courses }) {
   return (
-    <details className="coursework">
-      <summary>Coursework</summary>
+    <div className="coursework">
+      <h4>Coursework</h4>
       <ul className="tech-tags">
         {courses.map((course) => (
           <li key={course}>{course}</li>
         ))}
       </ul>
-    </details>
+    </div>
   );
 }
 
@@ -530,7 +570,8 @@ function Education() {
               "Deep Learning",
               "MLOps",
               "ML for Cybersecurity",
-              "Systems Architecture",
+              "Computing Systems Architecture",
+              "Data Visualization",
             ]}
           />
         </article>
@@ -545,6 +586,8 @@ function Education() {
               "Data Analytics",
               "Database Management",
               "Web Development",
+              "App Development",
+              "Management",
             ]}
           />
         </article>
@@ -593,7 +636,9 @@ function Skills() {
     <section id="skills">
       <div className="skills-heading">
         <Heading>Skills</Heading>
-        <small>Tap a skill marked ↗ to see where I used it.</small>
+        <small>
+          Tap a skill marked <Arrow /> to see where I used it.
+        </small>
       </div>
       <div className="tools">
         {skills.map((group) => (
@@ -616,7 +661,10 @@ function Skills() {
                         setSelected(selected === item ? null : item)
                       }
                     >
-                      {item} <span aria-hidden="true">↗</span>
+                      {item}{" "}
+                      <span aria-hidden="true">
+                        <Arrow />
+                      </span>
                     </button>
                   ) : (
                     item
@@ -633,7 +681,9 @@ function Skills() {
                       {entry.company ? entry.company + " · " : ""}
                       {entry.title}
                     </span>
-                    <span aria-hidden="true">→</span>
+                    <span aria-hidden="true">
+                      <Arrow direction="right" />
+                    </span>
                   </a>
                 ))}
               </div>
@@ -766,13 +816,29 @@ function Contact() {
           Have a role, project or research question in mind? I’d love to hear
           from you.
         </p>
-        <a href="mailto:vidhiajbani22@gmail.com">vidhiajbani22@gmail.com</a>{" "}
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="mailto:vidhiajbani22@gmail.com"
+        >
+          vidhiajbani22@gmail.com
+        </a>{" "}
         <CopyEmail />
         <div className="links">
-          <a href="https://www.linkedin.com/in/vidhi-ajbani-5858b1200/">
-            LinkedIn ↗
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.linkedin.com/in/vidhi-ajbani-5858b1200/"
+          >
+            LinkedIn <Arrow />
           </a>
-          <a href="https://github.com/VidhiAjbani">GitHub ↗</a>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/VidhiAjbani"
+          >
+            GitHub <Arrow />
+          </a>
         </div>
       </div>
       <form
@@ -825,7 +891,13 @@ function Contact() {
         </label>
         <div className="send-actions">
           <button type="submit" disabled={pending} aria-busy={pending}>
-            {pending ? "Sending…" : "Send message ↗"}
+            {pending ? (
+              "Sending…"
+            ) : (
+              <>
+                Send message <Arrow />
+              </>
+            )}
           </button>
           <button
             type="button"
@@ -833,7 +905,7 @@ function Contact() {
             disabled={pending}
             onClick={openGmail}
           >
-            Open in Gmail ↗
+            Open in Gmail <Arrow />
           </button>
         </div>
         <div className="delivery" role="status" aria-live="polite">
@@ -878,7 +950,10 @@ function Contact() {
                     ? "Delivery could not be confirmed. Your message may still arrive."
                     : "The form service declined this message."}{" "}
               Your text is still here. Use Open in Gmail or{" "}
-              <a href={draft}>open it in your email app</a>.
+              <a target="_blank" rel="noopener noreferrer" href={draft}>
+                open it in your email app
+              </a>
+              .
             </p>
           )}
         </div>
@@ -904,7 +979,10 @@ export default function App() {
         <Leadership />
         <Contact />
         <footer>
-          © 2026 Vidhi Ajbani <a href="#home">Back to top ↑</a>
+          © 2026 Vidhi Ajbani{" "}
+          <a href="#home">
+            Back to top <Arrow direction="up" />
+          </a>
         </footer>
       </main>
     </>
