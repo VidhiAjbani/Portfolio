@@ -29,10 +29,7 @@
     filter: brightness(1.42);
   }
   header h1 span:first-child,
-  main section > h2,
-  .career-index h2,
-  .skills-heading h2,
-  .about-art h2 {
+  .section-heading {
     background: linear-gradient(
       105deg,
       var(--cyan) 5%,
@@ -45,9 +42,26 @@
     max-width: 100%;
     padding-right: 0.05em;
   }
-  main section h2 span {
-    color: var(--cyan);
-    opacity: 0.23;
+  .section-heading {
+    line-height: 1.04;
+    background-size: 100% 50%;
+    background-repeat: no-repeat;
+  }
+  .section-heading span {
+    color: color-mix(in srgb, var(--cyan) 14%, transparent);
+    -webkit-text-stroke: clamp(0.8px, 0.018em, 1.5px)
+      color-mix(in srgb, var(--cyan) 76%, white);
+    transform: skewX(-9deg);
+    transform-origin: top left;
+    mask-image: linear-gradient(to bottom, #000a, #0005 45%, transparent 93%);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000a,
+      #0005 45%,
+      transparent 93%
+    );
+    user-select: none;
+    pointer-events: none;
   }
   header h1 span:first-child {
     padding-bottom: 0.08em;
@@ -369,19 +383,6 @@
   }
   .mesh:after {
     opacity: 0.78;
-  }
-  main section > h2,
-  .career-index h2,
-  .skills-heading h2,
-  .about-art h2 {
-    background-repeat: no-repeat;
-    background-size: 100% 50%;
-  }
-  main section h2 span {
-    opacity: 0.32;
-  }
-  #contact h2 span {
-    opacity: 0.45;
   }
 }
 @media (max-width: 720px) {
@@ -1015,48 +1016,48 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .route {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .projects article:hover > .visual .route {
     stroke-dasharray: 100;
     animation: route-trace 5s ease-in-out infinite;
   }
-  .route:nth-child(2) {
+  .projects article:hover > .visual .route:nth-child(2) {
     animation-delay: -3.8s;
   }
-  .route:nth-child(3) {
+  .projects article:hover > .visual .route:nth-child(3) {
     animation-delay: -3.1s;
   }
-  .sprout {
+  .projects article:hover > .visual .sprout {
     transform-origin: 240px 195px;
     animation: grow 5s ease-in-out infinite;
   }
-  .field-row {
+  .projects article:hover > .visual .field-row {
     animation: furrow 4s ease-in-out infinite;
   }
-  .signal {
+  .projects article:hover > .visual .signal {
     animation: transmit 1.6s linear infinite;
   }
-  .verified,
-  .expression {
+  .projects article:hover > .visual .verified,
+  .projects article:hover > .visual .expression {
     stroke-dasharray: 100;
     animation: confirm 4s ease-in-out infinite;
   }
-  .recovery,
-  .retry {
+  .projects article:hover > .visual .recovery,
+  .projects article:hover > .visual .retry {
     stroke-dasharray: 100;
     animation: route-trace 5s ease-in-out infinite;
   }
-  .retry {
+  .projects article:hover > .visual .retry {
     animation-delay: -3.4s;
   }
-  .warning {
+  .projects article:hover > .visual .warning {
     animation: alert-ring 2.5s ease-in-out infinite;
   }
-  .reaction {
+  .projects article:hover > .visual .reaction {
     animation: float-bubble 4s ease-in-out infinite;
   }
-  .reaction:nth-child(2),
-  .reaction:nth-child(2) .expression {
+  .projects article:hover > .visual .reaction:nth-child(2),
+  .projects article:hover > .visual .reaction:nth-child(2) .expression {
     animation-delay: -2s;
   }
   @keyframes route-trace {

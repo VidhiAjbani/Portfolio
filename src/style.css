@@ -130,6 +130,22 @@ header nav {
 .social a {
   position: static;
 }
+.brand-icon {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+/* GitHub and LinkedIn brand marks from Simple Icons 11.15.0. */
+.brand-icon.github {
+  --icon: url("./github.svg");
+}
+.brand-icon.linkedin {
+  --icon: url("./linkedin.svg");
+  width: 18px;
+  height: 18px;
+}
 .social:before,
 .stack:before {
   content: "";
@@ -204,9 +220,8 @@ h2 {
   line-height: 0.9;
   margin-bottom: 80px;
 }
-h2 span {
+.section-heading span {
   display: block;
-  opacity: 0.31;
 }
 .list {
   counter-reset: item;
@@ -812,14 +827,14 @@ form small {
   font-size: 12px;
   color: #96b0bd;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .visual svg {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .projects article > .visual svg {
     transition: transform 0.65s;
   }
-  .projects article:hover .visual svg {
+  .projects article:hover > .visual svg {
     transform: scale(1.08);
   }
-  .med path:last-of-type {
+  .projects article:hover > .med path:last-of-type {
     stroke-dasharray: 850;
     animation: trace 5s ease infinite;
   }
@@ -963,7 +978,7 @@ input[hidden] {
   #contact,
   footer,
   .skip,
-  h2 span,
+  .section-heading span,
   #about:before,
   .visual,
   .download {

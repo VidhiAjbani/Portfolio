@@ -28,7 +28,7 @@ function NewYorkTime() {
 
 function Heading({ children }) {
   return (
-    <h2>
+    <h2 className="section-heading">
       {children}
       <span aria-hidden="true">{children}</span>
     </h2>
@@ -91,23 +91,35 @@ function Hero() {
           href="mailto:vidhiajbani22@gmail.com"
           aria-label="Email Vidhi"
         >
-          @
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          >
+            <rect x="2" y="4.5" width="20" height="15" rx="2.5" />
+            <path d="m3 6 9 7 9-7" />
+          </svg>
         </a>
         <a
           target="_blank"
           rel="noopener noreferrer"
           href="https://www.linkedin.com/in/vidhi-ajbani-5858b1200/"
-          aria-label="in — LinkedIn"
+          aria-label="LinkedIn"
         >
-          in
+          <span className="brand-icon linkedin" aria-hidden="true" />
         </a>
         <a
           target="_blank"
           rel="noopener noreferrer"
           href="https://github.com/VidhiAjbani"
-          aria-label="GH — GitHub"
+          aria-label="GitHub"
         >
-          GH
+          <span className="brand-icon github" aria-hidden="true" />
         </a>
       </div>
       <div className="intro">

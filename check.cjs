@@ -237,6 +237,38 @@ async function run() {
       await page.locator("form").evaluate((f) => f.checkValidity()),
       false,
     );
+    const preview = await browser.newPage({
+      viewport: { width: 1280, height: 800 },
+    });
+    await preview.goto(origin);
+    const cards = preview.locator(".projects article > .visual");
+    await cards.first().waitFor();
+    const animating = () =>
+      cards.evaluateAll((items) =>
+        items.flatMap((item, i) =>
+          item
+            .getAnimations({ subtree: true })
+            .some((a) => a instanceof CSSAnimation)
+            ? [i]
+            : [],
+        ),
+      );
+    assert.deepEqual(await animating(), []);
+    for (let i = 0; i < 6; i++) {
+      await cards.nth(i).locator("..").locator(".project-open").hover();
+      await preview.waitForFunction(
+        (index) =>
+          document
+            .querySelectorAll(".projects article")
+            [index].matches(":hover"),
+        i,
+        { timeout: 3000 },
+      );
+      assert.deepEqual(await animating(), [i]);
+      await preview.mouse.move(0, 0);
+      assert.deepEqual(await animating(), []);
+    }
+    await preview.close();
     assert.deepEqual(problems, []);
   } finally {
     await browser.close();
