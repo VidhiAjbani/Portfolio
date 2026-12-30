@@ -45,13 +45,8 @@
   .section-heading {
     line-height: 1.08;
     filter: drop-shadow(
-        clamp(2px, 0.065em, 6px) clamp(4px, 0.115em, 10px) 0
-          color-mix(in srgb, var(--cyan) 48%, transparent)
-      )
-      drop-shadow(
-        0 0.06em 0.2em
-          color-mix(in srgb, var(--end, var(--cyan)) 28%, transparent)
-      );
+      0 0.045em 0.16em color-mix(in srgb, var(--cyan) 32%, transparent)
+    );
   }
   header h1 span:first-child {
     padding-bottom: 0.08em;
