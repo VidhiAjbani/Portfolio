@@ -220,9 +220,6 @@ h2 {
   line-height: 0.9;
   margin-bottom: 80px;
 }
-.section-heading span {
-  display: block;
-}
 .list {
   counter-reset: item;
 }
@@ -978,7 +975,6 @@ input[hidden] {
   #contact,
   footer,
   .skip,
-  .section-heading span,
   #about:before,
   .visual,
   .download {
