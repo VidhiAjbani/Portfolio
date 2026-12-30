@@ -48,6 +48,41 @@ async function test() {
       );
       await page.keyboard.press("Enter");
       await page.waitForURL("**/#about");
+      const pass = page.locator(".ride-dialog");
+      await page.locator(".intro .ride-button").click();
+      await pass.locator("input").fill("NYC visitor");
+      const ticket = pass.locator("canvas");
+      const guestTicket = await ticket.evaluate((el) => el.toDataURL());
+      await pass.locator('a[href="#work"]').click();
+      await page.waitForURL("**/#work");
+      await page.waitForTimeout(550);
+      await page.locator("footer .ride-button").click();
+      assert.equal(
+        await pass.locator('a[href="#work"]').getAttribute("data-visited"),
+        "true",
+      );
+      assert.equal(await pass.locator("input").inputValue(), "NYC visitor");
+      assert.notEqual(
+        await ticket.evaluate((el) => el.toDataURL()),
+        guestTicket,
+      );
+      assert(await pass.evaluate((el) => el.scrollWidth <= el.clientWidth));
+      const [png] = await Promise.all([
+        page.waitForEvent("download"),
+        pass.locator(".save-pass").click(),
+      ]);
+      assert.match(png.suggestedFilename(), /^Vidhi-NYC-Pass-.*\.png$/);
+      assert.equal(
+        fs
+          .readFileSync(await png.path())
+          .subarray(1, 4)
+          .toString(),
+        "PNG",
+      );
+      await page.keyboard.press("Escape");
+      assert.equal(await pass.isVisible(), false);
+      await page.locator('header nav a[href="#about"]').click();
+      await page.waitForURL("**/#about");
       const photos = page.locator(".photos");
       await photos.click();
       assert.match(await page.locator(".snapshot.front").innerText(), /Away/);

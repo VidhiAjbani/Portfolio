@@ -1,3 +1,4 @@
+import { RideButton, stations } from "./RidePass";
 import { Arrow } from "./Arrow";
 import { useState, useEffect, useRef } from "react";
 
@@ -174,17 +175,8 @@ export function PhotoStack() {
   );
 }
 
-const sections = [
-  ["home", "Home"],
-  ["about", "About Me"],
-  ["skills", "Skills"],
-  ["experience", "Experience"],
-  ["work", "Projects"],
-  ["education", "Education"],
-  ["leadership", "Leadership & Awards"],
-  ["contact", "Contact"],
-];
-export function SectionGuide() {
+const sections = [["home", "Home"], ...stations];
+export function SectionGuide({ ride, visited, setVisited }) {
   const [current, setCurrent] = useState(0);
   useEffect(() => {
     const targets = sections.map(([id]) => document.getElementById(id));
@@ -202,18 +194,30 @@ export function SectionGuide() {
       window.removeEventListener("resize", update);
     };
   }, []);
+  useEffect(() => {
+    if (!current) return;
+    const id = sections[current][0];
+    // Don't stamp intermediate stops when a navigation link scrolls past them.
+    const timer = setTimeout(() => {
+      setVisited((stops) => (stops.includes(id) ? stops : [...stops, id]));
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [current, setVisited]);
   return (
     <nav className="guide" aria-label="Jump to section" hidden={current === 0}>
-      {sections.map(([id, label], i) => (
+      {sections.map(([id, label, color], i) => (
         <a
           key={id}
           href={"#" + id}
+          style={{ "--station": color }}
+          data-stamped={visited.includes(id)}
           aria-label={label}
           aria-current={current === i ? "location" : undefined}
         >
           <span>{label}</span>
         </a>
       ))}
+      <RideButton {...ride} compact />
     </nav>
   );
 }

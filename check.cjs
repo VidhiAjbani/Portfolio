@@ -59,7 +59,9 @@ async function run() {
           rect(document.querySelector(".role-jumps")).bottom + 16 > timeline.top
         )
           failures.push("role links overlap timeline");
-        const links = Array.from(document.querySelectorAll("header a, .intro"));
+        const links = Array.from(
+          document.querySelectorAll("header a, .intro, .intro .ride-button"),
+        );
         for (const [i, a] of links.entries()) {
           const r = rect(a);
           for (const b of links.slice(i + 1)) {

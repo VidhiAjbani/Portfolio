@@ -1,3 +1,4 @@
+import { RidePass, RideButton } from "./RidePass";
 import { Arrow } from "./Arrow";
 import { contactEndpoint } from "./contact.js";
 import { PhotoStack, SectionGuide } from "./Extras";
@@ -33,7 +34,7 @@ function Heading({ children }) {
     </h2>
   );
 }
-function Hero() {
+function Hero({ ride }) {
   return (
     <header
       id="home"
@@ -129,6 +130,7 @@ function Hero() {
           <span>Vidhi</span> <span>Ajbani</span>
         </h1>
         <div className="role">AI Engineer</div>
+        <RideButton {...ride} />
       </div>
       <a className="stack" href="#skills">
         <span className="sr-only">See technical skills</span>
@@ -974,13 +976,21 @@ function Contact() {
 }
 export default function App() {
   useScrollEffects();
+  const dialog = useRef(null);
+  const [visited, setVisited] = useState([]);
+  const ride = {
+    count: visited.length,
+    onClick: () => dialog.current.showModal(),
+  };
+
   return (
     <>
       <a className="skip" href="#about">
         Skip to main content
       </a>
-      <SectionGuide />
-      <Hero />
+      <SectionGuide ride={ride} visited={visited} setVisited={setVisited} />
+      <Hero ride={ride} />
+      <RidePass dialog={dialog} visited={visited} />
       <main>
         <About />
         <Skills />
@@ -990,7 +1000,7 @@ export default function App() {
         <Leadership />
         <Contact />
         <footer>
-          © 2026 Vidhi Ajbani{" "}
+          © 2026 Vidhi Ajbani <RideButton {...ride} />
           <a href="#home">
             Back to top <Arrow direction="up" />
           </a>
